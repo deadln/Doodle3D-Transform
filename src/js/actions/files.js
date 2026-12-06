@@ -252,8 +252,8 @@ export const saveDoodle = createPromiseAction(async (dispatch, getState, name, d
   if (!ok) new Error('Error updating doc');
   return { id, name };
 }, SAVE_DOODLE, {
-  onSuccess: ({ name }) => notificationActions.success({ position: 'tc', title: `Модель «${name}» сохранена` }),
-  onError: () => notificationActions.error({ position: 'tc', title: `Не удалось сохранить модель` })
+  onSuccess: ({ name }) => notificationActions.success({ position: 'tc', title: `Моделька «${name}» сохранена` }),
+  onError: () => notificationActions.error({ position: 'tc', title: `Не удалось сохранить модельку` })
 });
 
 export const LOAD_ALL = 'LOAD_ALL';
