@@ -53,7 +53,7 @@ window.onbeforeunload = event => {
   const state = store.getState();
 
   if (state.files.current && state.files.current.unSavedData) {
-    event.returnValue = 'You have unsaved work';
+    event.returnValue = 'У вас есть несохранённые изменения';
     return event.returnValue;
   }
 };
@@ -100,14 +100,14 @@ async function init() {
 
   if (!isWebGLAvailable) {
     store.dispatch(actions.notification.warning({
-      title: `Oops… Doodle3D Transfrom is unable to use WebGL on your Device.`,
+      title: `Упс… 3D-Модельки Transform не может использовать WebGL на вашем устройстве.`,
       autoDismiss: 0
     }));
   }
 
   if (bowser.mobile) {
     store.dispatch(actions.notification.warning({
-      title: `This app is optimized for tablet and desktop devices.`,
+      title: `Это приложение оптимизировано для планшетов и настольных компьютеров.`,
       autoDismiss: 0
     }));
   }

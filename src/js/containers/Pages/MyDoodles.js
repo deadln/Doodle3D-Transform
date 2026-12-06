@@ -17,10 +17,10 @@ import RaisedButton from 'material-ui/RaisedButton';
 import Pagination from 'material-ui-pagination';
 
 const orders = [
-  { id: 'DATE', text: 'Date New-Old', type: 'updatedOn', desc: true },
-  { id: 'DATE_REVERSE', text: 'Date Old-New', type: 'updatedOn', desc: false },
-  { id: 'ALPHABETICAL', text: 'Alphabetical A-Z', type: 'name', desc: false },
-  { id: 'ALPHABETICAL_REVERSE', text: 'Alphabetical Z-A', type: 'name', desc: true }
+  { id: 'DATE', text: 'По дате (сначала новые)', type: 'updatedOn', desc: true },
+  { id: 'DATE_REVERSE', text: 'По дате (сначала старые)', type: 'updatedOn', desc: false },
+  { id: 'ALPHABETICAL', text: 'По алфавиту (А-Я)', type: 'name', desc: false },
+  { id: 'ALPHABETICAL_REVERSE', text: 'По алфавиту (Я-А)', type: 'name', desc: true }
 ];
 
 const style = {
@@ -117,7 +117,7 @@ class MyDoodles extends React.Component {
     return (
       <SignUpPay onClose={onClose}>
         <div className={classes.content}>
-          <h2>My Doodles</h2>
+          <h2>Мои модельки</h2>
           {gallery.ready ? <div>
           <Popover
             open={orderSelect.open}
@@ -135,24 +135,24 @@ class MyDoodles extends React.Component {
           {gallery.data.rows.length === 0 ?
             <div>
               <RaisedButton
-                label="Import Doodles"
+                label="Открыть Модельки"
                 onClick={_openFileSelector}
                 style={{ margin: '10px 0', }}
               />
-              <p>No Doodles Found</p>
+              <p>Модельки не найдены</p>
             </div> : <div>
               <RaisedButton
-                label="Change Order"
+                label="Сортировка"
                 onClick={this.openOrderSelect}
                 style={{ margin: '10px 0' }}
               />
               <RaisedButton
-                label="Import Doodles"
+                label="Открыть Модельку"
                 onClick={_openFileSelector}
                 style={{ margin: '10px 5px', }}
               />
               <RaisedButton
-                label="Backup as ZIP"
+                label="Сохранить в ZIP-архиве"
                 onClick={downloadAllSketches}
                 style={{ margin: '10px 0' }}
               />

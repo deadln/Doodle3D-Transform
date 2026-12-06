@@ -32,7 +32,7 @@ const VoucherInput = (props) => {
       <Field
         name="voucherCode"
         component={TextField}
-        floatingLabelText="Apply coupon code"
+        floatingLabelText="Введите промокод"
         autoCorrect="off"
         autoCapitalize="none"
         spellCheck="false"
@@ -42,7 +42,7 @@ const VoucherInput = (props) => {
         className={classes.voucherInput}
       />
       <RaisedButton
-        label="Apply"
+        label="Применить"
         primary
         onClick={onClick}
         disabled={meta.pristine || validating || meta.invalid || meta.submitting}

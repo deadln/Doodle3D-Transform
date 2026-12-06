@@ -9,7 +9,7 @@ import { createPromiseAction } from 'redux-promise-action';
 export const UPLOAD = 'PRINT_UPLOAD';
 export const upload = createPromiseAction(async (dispatch, getState) => {
   const state = getState();
-  if (isSketchEmpty(state)) throw new Error('Sketch is empty');
+  if (isSketchEmpty(state)) throw new Error('Модель пуста');
 
   try {
     dispatch(actions.blockingSpinner.start());
@@ -17,16 +17,16 @@ export const upload = createPromiseAction(async (dispatch, getState) => {
     const name = currentFileName(state) || 'Doodle';
     const json = sketchDataToJSON(state.sketcher.present);
     const blob = JSONToBlob(json);
-    const file = await awsUpload(blob, `${name}.doodle3d`);
+    const file = await awsUpload(blob, `${name}.3edu`);
     const url = `${API}/?${createQuery({ file, name })}`;
 
     const popupWindow = window.open(url, '_blank');
     if (!popupWindow) {
       dispatch(actions.prompt.open({
-        title: `Print file`,
-        message: 'Open in Doodle3D Slicer',
+        title: `Печать файла`,
+        message: 'Открыть в Doodle3D Slicer',
         link: url,
-        submitText: 'Open',
+        submitText: 'Открыть',
         form: []
       }));
     }
@@ -35,6 +35,6 @@ export const upload = createPromiseAction(async (dispatch, getState) => {
   }
 }, UPLOAD, {
   onError: (error) => actions.notification.error({
-    title: `Failed to upload Doodle3D Slicer: ${error.message}`
+    title: `Не удалось загрузить в Doodle3D Slicer: ${error.message}`
   })
 });

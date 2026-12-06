@@ -58,7 +58,7 @@ class Save extends React.Component {
           <h2>Сохранить</h2>
           <p>Ваша моделька будет сохранена <u>в хранилище вашего веб-браузера</u>.
           Обязательно сохраняйте копии своих моделек <a> (через меню экспорта)</a>.</p>
-          {error && <p className={classes.error}>error</p>}
+          {error && <p className={classes.error}>Ошибка</p>}
           <form onSubmit={handleSubmit}>
             <Field
               autoFocus={AUTO_FOCUS_TEXT_FIELDS}

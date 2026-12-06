@@ -159,10 +159,10 @@ class Thumb extends React.Component {
     return (
       <div className={containerClassNames.join(' ')} onClick={onOpen}>
         {showContextMenu && <ul className={contextMenuClassNames.join(' ')}>
-          {onOpen && <li onClick={onOpen} className={classes.open}><div>Open</div></li>}
-          <li onClick={onDelete} className={classes.remove}><div>Delete</div></li>
-          <li onClick={onDownloadSketch} className={classes.download}><div>Download</div></li>
-          <li onClick={onCloseContextMenu} className={classes.cancel}><div>Cancel</div></li>
+          {onOpen && <li onClick={onOpen} className={classes.open}><div>Открыть</div></li>}
+          <li onClick={onDelete} className={classes.remove}><div>Удалить</div></li>
+          <li onClick={onDownloadSketch} className={classes.download}><div>Скачать</div></li>
+          <li onClick={onCloseContextMenu} className={classes.cancel}><div>Отмена</div></li>
         </ul>}
         <img src={img} className={classes.img} />
         <div className={classes.footer}>

@@ -35,7 +35,7 @@ class Licenses extends React.Component {
     return (
       <SignUpPay onClose={onClose}>
         <div className={`${classes.text} ${classes.content}`}>
-          <h2>Licenses Doodle3D</h2>
+          <h2>Лицензии Doodle3D</h2>
           <table>
             <tbody>
             {dependencies.map(dependency => (
@@ -48,9 +48,9 @@ class Licenses extends React.Component {
             </tbody>
           </table>
           <p>
-          * License was deduced from an other file than package.json (README, LICENSE, COPYING, ...)
+          * Лицензия определена по файлу, отличному от package.json (README, LICENSE, COPYING, ...)
           </p>
-          <p>Unique licenses found:</p>
+          <p>Найденные уникальные лицензии:</p>
           <ul>
             {uniqLicenses.map(license => <li>{license}</li>)}
           </ul>

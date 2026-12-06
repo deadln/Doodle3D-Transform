@@ -27,12 +27,12 @@ const styles = {
 const Donate = ({ classes, onClose }) => (
   <SignUpPay onClose={onClose} medium >
     <div className={`${classes.text}`}>
-      <h2>Love Doodle3D?</h2>
+      <h2>Любите Doodle3D?</h2>
       <img src={imgHeart} width="200" className={classes.floatLeft}/>
       <a className={classes.floatRight} href="https://www.paypal.com/donate?hosted_button_id=EWJPZ9ZCJU4GE" target="_blank"><img src={imgDonate} height="150"/></a>
-      <p>Do you also love Doodle3D Transform and want to help keeping it online?</p>
-      <p>Your donation helps. Please click one of the buttons below or scan the QR-code.</p>
-      <p>Thank you so much!</p>
+      <p>Вам тоже нравится Doodle3D Transform, и вы хотите помочь проекту оставаться онлайн?</p>
+      <p>Ваше пожертвование очень поможет. Нажмите одну из кнопок ниже или отсканируйте QR-код.</p>
+      <p>Огромное спасибо!</p>
       <br/>
       <div align="center">
       <a href="https://useplink.com/payment/FN2SAUblA50f1PlXG2W3w/" target="_blank"><img src={imgMollie} height="50" /></a>

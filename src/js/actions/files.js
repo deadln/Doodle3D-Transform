@@ -61,9 +61,9 @@ export const downloadAllSketches = () => {
       binary: true
     }));
     for (const { name, _attachments: { sketch: { data: sketchData }, img: { data: imgData } }, updatedOn } of files) {
-      const uniqueName = createUniqueName(name || 'Doodle', names);
+      const uniqueName = createUniqueName(name || '3D-model', names);
       const date = new Date(updatedOn);
-      zip.file(`sketches/${uniqueName}.doodle3d`, sketchData, { binary: true, date: date });
+      zip.file(`sketches/${uniqueName}.3edu`, sketchData, { binary: true, date: date });
       zip.file(`images/${uniqueName}.png`, imgData, { binary: true, date: date });
       names.push(uniqueName);
     }
@@ -74,7 +74,7 @@ export const downloadAllSketches = () => {
       </head>
       <body>
         ${names.map(name =>
-          `<a href="sketches/${name}.doodle3d">
+          `<a href="sketches/${name}.3edu">
             <img src="images/${name}.png" title="${name}" alt="${name}" width="200" />
           </a>`
         ).join("")}
@@ -83,9 +83,9 @@ export const downloadAllSketches = () => {
     const dataBlob = await zip.generateAsync({ type: 'blob' });
     return dispatch({
       type: ALL_SKETCHES_EXPORT,
-      payload: dispatch(saveAs(dataBlob, 'Doodle3D-doodles-'+new Date().toISOString().split('T')[0]+'.zip'))
+      payload: dispatch(saveAs(dataBlob, '3D-model-'+new Date().toISOString().split('T')[0]+'.zip'))
     }).catch(error => {
-      dispatch(notification.error({ title: 'Saving doodle failed' }));
+      dispatch(notification.error({ title: 'Не удалось сохранить модель' }));
       throw error;
     });
   };
@@ -113,7 +113,7 @@ export const openFileSelector = () => {
         }
 
         break;
-      case ".DOODLE3D":
+      case ".3EDU":
         const sketchData = await getData();
 
         const sketcherState = await createSceneData(await JSONToSketchData(await blobToJSON(sketchData)));
@@ -121,7 +121,7 @@ export const openFileSelector = () => {
         const sketchBlob = new Blob([sketchData], { type: 'application/json' });
 
         let name = /[^/]*$/.exec(fileName)[0]; //remove path
-        if (name) name = name.replace(".doodle3d",""); //remove extension
+        if (name) name = name.replace(".3edu",""); //remove extension
         if (!name) name = fileName; //fallback to fileName if needed
 
         const doc = {
@@ -144,13 +144,13 @@ export const downloadSketch = (doc) => {
     console.log(doc);
     const { name, _attachments: { sketch: { data } }, updatedOn } = doc;
 
-    const fileName = `${name || 'Doodle'}.doodle3d`;
+    const fileName = `${name || '3D-model'}.3edu`;
 
     return dispatch({
       type: SKETCH_EXPORT,
       payload: dispatch(saveAs(data, fileName))
     }).catch(error => {
-      dispatch(notification.error({ title: 'Downloading doodle failed' }));
+      dispatch(notification.error({ title: 'Не удалось скачать модель' }));
       throw error;
     });
   };
@@ -161,7 +161,7 @@ export const downloadCurrentSketch = (name) => {
   return (dispatch, getState) => {
     const state = getState();
 
-    const fileName = `${name || 'Doodle'}.doodle3d`;
+    const fileName = `${name || '3D-model'}.3edu`;
 
     const json = sketchDataToJSON(state.sketcher.present);
     const blob = JSONToBlob(json);
@@ -169,7 +169,7 @@ export const downloadCurrentSketch = (name) => {
       type: SKETCH_EXPORT,
       payload: dispatch(saveAs(blob, fileName))
     }).catch(error => {
-      dispatch(notification.error({ title: 'Downloading doodle failed' }));
+      dispatch(notification.error({ title: 'Не удалось скачать модель' }));
       throw error;
     });
   };
@@ -229,8 +229,8 @@ export const removeDoodle = createPromiseAction(async (dispatch, getState, id) =
   await db.put({ _id, _rev, _deleted: true });
   return doc;
 }, REMOVE_DOODLE, {
-  onSuccess: ({ name }) => notificationActions.success({ position: 'tc', title: `successfully deleted doodle: ${name}` }),
-  onError: () => notificationActions.error({ position: 'tc', title: `failed to delete doodle` })
+  onSuccess: ({ name }) => notificationActions.success({ position: 'tc', title: `Модель «${name}» удалена` }),
+  onError: () => notificationActions.error({ position: 'tc', title: `Не удалось удалить модель` })
 });
 
 export const SAVE_DOODLE = 'SAVE_DOODLE';
@@ -252,8 +252,8 @@ export const saveDoodle = createPromiseAction(async (dispatch, getState, name, d
   if (!ok) new Error('Error updating doc');
   return { id, name };
 }, SAVE_DOODLE, {
-  onSuccess: ({ name }) => notificationActions.success({ position: 'tc', title: `successfully saved doodle: ${name}` }),
-  onError: () => notificationActions.error({ position: 'tc', title: `failed to save doodle` })
+  onSuccess: ({ name }) => notificationActions.success({ position: 'tc', title: `Модель «${name}» сохранена` }),
+  onError: () => notificationActions.error({ position: 'tc', title: `Не удалось сохранить модель` })
 });
 
 export const LOAD_ALL = 'LOAD_ALL';

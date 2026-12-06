@@ -32,7 +32,7 @@ class ReleaseNotes extends React.Component {
     return (
       <SignUpPay onClose={onClose}>
         <div className={`${classes.text} ${classes.content}`}>
-          <h2>Release notes</h2>
+          <h2>Примечания к версиям</h2>
           <ReactMarkdown source={content} />
         </div>
       </SignUpPay>

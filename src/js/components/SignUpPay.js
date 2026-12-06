@@ -22,10 +22,10 @@ const styles = {
 };
 
 const STEP = [
-  'Create account',
-  'Confirm your email',
-  'Payment',
-  'Enjoy!'
+  'Создать аккаунт',
+  'Подтвердить e-mail',
+  'Оплата',
+  'Готово!'
 ];
 
 const SignUpPay = ({ classes, children, step, error, small, medium, onClose }) => (

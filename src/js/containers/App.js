@@ -255,7 +255,7 @@ class AppContainer extends React.Component {
               onClick={_toSlicer}
             />
             <MenuItem
-              primaryText="Backup as ZIP"
+              primaryText="Сохранить в ZIP архиве)"
               onClick={_downloadAllSketches}
             />
           </Menu>
@@ -270,9 +270,9 @@ class AppContainer extends React.Component {
           onRequestClose={this.closePopoverAbout}
         >
           <Menu>
-            <MenuItem primaryText="Donate" onClick={_toDonate}/>
-            <MenuItem primaryText="Help"  onClick={_toHelp}/>
-            <MenuItem primaryText="About" onClick={_toSettings}/>
+            <MenuItem primaryText="Поддержать проект" onClick={_toDonate}/>
+            <MenuItem primaryText="Помощь"  onClick={_toHelp}/>
+            <MenuItem primaryText="О программе" onClick={_toSettings}/>
           </Menu>
         </Popover>
         {children}

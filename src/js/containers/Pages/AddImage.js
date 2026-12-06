@@ -34,7 +34,7 @@ class AddImage extends React.Component {
     const { onOpen, onClose } = this.props;
     return (
       <SignUpPay onClose={onClose}>
-        <h2>Add Image</h2>
+        <h2>Добавить изображение</h2>
         <form onSubmit={this.onSubmit}>
           <input type="file"
             accept="image/*"
@@ -42,7 +42,7 @@ class AddImage extends React.Component {
             onChange={this.onFileChange}
           />
         </form>
-        <h2>Import Sketch</h2>
+        <h2>Импорт модели</h2>
       </SignUpPay>
     );
   }
