@@ -255,7 +255,7 @@ class AppContainer extends React.Component {
               onClick={_toSlicer}
             />
             <MenuItem
-              primaryText="Сохранить в ZIP архиве)"
+              primaryText="Сохранить в ZIP архиве"
               onClick={_downloadAllSketches}
             />
           </Menu>
