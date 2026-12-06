@@ -48,23 +48,23 @@ class Save extends React.Component {
         open
         contentStyle={{ maxWidth: '460px' }}
         actions={[
-          <FlatButton label="Close" onClick={onClose} />,
-          <FlatButton label="Download file" onClick={() => downloadCurrentSketch(fileName)} />,
-          <RaisedButton label="Save in browser" onClick={handleSubmit} primary disabled={ submitting || invalid } />
+          <FlatButton label="Отмена" onClick={onClose} />,
+          <FlatButton label="Сохранить в файл" onClick={() => downloadCurrentSketch(fileName)} />,
+          <RaisedButton label="Сохранить в браузере" onClick={handleSubmit} primary disabled={ submitting || invalid } />
         ]}
         onRequestClose={onClose}
       >
         <div>
-          <h2>Save</h2>
-          <p>Your doodle will be saved in the <u>local storage of your web browser</u>.
-          Make sure to make a <a>backup (see export menu)</a> of your doodles every once in a while.</p>
+          <h2>Сохранить</h2>
+          <p>Ваша моделька будет сохранена <u>в хранилище вашего веб-браузера</u>.
+          Обязательно сохраняйте копии своих моделек <a> (через меню экспорта)</a>.</p>
           {error && <p className={classes.error}>error</p>}
           <form onSubmit={handleSubmit}>
             <Field
               autoFocus={AUTO_FOCUS_TEXT_FIELDS}
               name="fileName"
               component={TextField}
-              floatingLabelText="File name"
+              floatingLabelText="Имя файла"
               fullWidth
             />
           </form>
