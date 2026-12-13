@@ -40,22 +40,20 @@ class About extends React.Component {
 
   render() {
     const { classes, onClose } = this.props;
-
+    // <Link to={'/releasenotes'}>Примечания к версиям</Link> | &nbsp;
+    // <a target='_blank' href='https://github.com/doodle3d/'>Github</a> 
     return (
       <SignUpPay medium onClose={onClose}>
         <div className={`${classes.text} ${classes.content}`}>
           <div className={classes.header}>
-            <h2><b>Doodle3D Transform</b> <small>v{VERSION}</small></h2>
+            <h2><b>3D Модельки</b> <small>v{VERSION}</small></h2>
           </div>
           <img src={iconDoodle3D} className={classes.floatRight} />
-          <p>TODO: описание проекта 3D-модельки</p>
+          <p>3D Модельки - бесплатный и открытый редактор, который позволяет легко</p>
+          <p>и просто создавать модельки для печати прямо в браузере. Создано на основе открытого программного обеспечения</p>
+          <p>Создано Глебом Шмаковым при поддержке Андрея Гурьева в 2026 году для проекта 3D Образование</p>
           <p>
-            <Link to={'/releasenotes'}>Примечания к версиям</Link> | &nbsp;
-            <Link to={'/licenses'}>Лицензии</Link> | &nbsp;
-            <Link to={'/help'}>Помощь</Link> | &nbsp;
-            <Link to={'/donate'}>Поддержать проект</Link> | &nbsp;
-            <a target='_blank' href='https://twitter.com/doodle3d_app'>Twitter</a> | &nbsp; 
-            <a target='_blank' href='https://github.com/doodle3d/'>Github</a> 
+            <a target='_blank' href='https://3d-edu.ru/'>3D Образование</a> 
           </p>
         </div>
       </SignUpPay>
