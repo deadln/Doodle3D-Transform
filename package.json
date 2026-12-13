@@ -15,7 +15,7 @@
     "analyze": "NODE_ENV=production ANALYZE_BUNDLE=true webpack -p"
   },
   "dependencies": {
-    "@doodle3d/doodle3d-core": "github:Doodle3D/Doodle3D-Core",
+    "@doodle3d/doodle3d-core": "github:deadln/Doodle3D-Core",
     "@doodle3d/doodle3d-slicer": "github:deadln/Doodle3D-Slicer",
     "@doodle3d/redux-prompt": "^1.0.2",
     "babel-loader": "^7.1.1",
