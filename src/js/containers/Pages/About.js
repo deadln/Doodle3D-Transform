@@ -25,9 +25,9 @@ const styles = {
       margin: '0'
     }
   },
-  floatRight: {
-    float: "right",
-    marginLeft: "20px"
+  icon: {
+    display: 'block',
+    margin: '0 auto 20px auto'
   }
 };
 
@@ -48,19 +48,7 @@ class About extends React.Component {
           <div className={classes.header}>
             <h2><b>3D Модельки</b> <small>v{VERSION}</small></h2>
           </div>
-          <img src={iconDoodle3D} className={classes.floatRight} />
-          <p> </p>
-          <p> </p>
-          <p> </p>
-          <p> </p>
-          <p> </p>
-          <p> </p>
-          <p> </p>
-          <p> </p>
-          <p> </p>
-          <p> </p>
-          <p> </p>
-          <p> </p>
+          <img src={iconDoodle3D} className={classes.icon} />
           <p>3D-Модельки v2.1 — бесплатный русифицированный 3D-редактор, позволяющий легко и просто создавать 3D-модельки начиная с детского сада.</p>
           <p>Проект создан на основе открытого программного обеспечения в 2026 году для проекта «3D Образование».</p>
           <p>Руководитель проекта — Гурьев Андрей Сергеевич, программист — Шмаков Глеб. Отдельная благодарность за участие в проекте — Барышниковой Алене, Жанполь Никите и Гурьевой Катюшке.</p>
